@@ -1,0 +1,163 @@
+import 'package:flutter/cupertino.dart';
+import 'package:get/get.dart';
+import 'package:dio/dio.dart';
+import 'package:sjdvs/utils/common_mehtods.dart';
+import 'package:sjdvs/utils/constents.dart';
+import '../model/matching_aggregate_model.dart';
+import '../model/matching_ashtakoot_model.dart';
+import '../model/matching_dashakoot_model.dart';
+import '../model/matching_nakshatra_model.dart';
+import '../model/data/vedic_data.dart';
+
+class MatchingController extends GetxController {
+  final Dio _dio = Dio();
+  String? language = 'en';
+
+  //Ashtakoot
+  final isAsthakootLoading = false.obs;
+  final isAsthakootSuccess = false.obs;
+  MatchingAshtakootModel asthakootModel = MatchingAshtakootModel();
+
+  //Dashakoot
+  final isDashakootLoading = false.obs;
+  final isDashakootSuccess = false.obs;
+  MatchingDashakootModel dashakootModel = MatchingDashakootModel();
+
+  //Aggregate
+  final isAggregateLoading = false.obs;
+  final isAggregateSuccess = false.obs;
+  MatchingAggregateModel aggregateModel = MatchingAggregateModel();
+
+  //Nakshatra
+  final isNakshatraLoading = false.obs;
+  final isNakshatraSuccess = false.obs;
+  var boySelectedNumber = (-1).obs;
+  var girlSelectedNumber = (-1).obs;
+  RxBool showButton = true.obs;
+  MatchingNakshatraModel nakshatraModel = MatchingNakshatraModel();
+
+  void updateBoySelectedNumber(int selectedIndex) {
+    boySelectedNumber.value = selectedIndex;
+  }
+
+  void updateGirlSelectedNumber(int selectedIndex) {
+    girlSelectedNumber.value = selectedIndex;
+  }
+
+  @override
+  void onInit() {
+    super.onInit();
+    language = Constants.box.read("selectedLanguage") ?? 'en';
+    _dio.options.headers = {
+      'key': Constants.jyotishamAstroKey,
+    };
+  }
+
+  //Ashtakoot
+  Future<void> getAsthakoot(KundliMatchData data) async {
+    isAsthakootLoading(true);
+    try {
+      print("Request->${Constants.getMatchingAshtakoot}boy_dob=${data.boyDob}&boy_tob=${data.boyTob}&boy_lat=${data.boyLat}&boy_lon=${data.boyLong}&boy_tz=${data.boyTz}&girl_dob=${data.girlDob}&girl_tob=${data.girlTob}&girl_lat=${data.girlLat}&girl_lon=${data.girlLong}&girl_tz=${data.girlTz}&lang=$language ");
+      final response = await _dio.get(
+          '${Constants.getMatchingAshtakoot}boy_dob=${data.boyDob}&boy_tob=${data.boyTob}&boy_lat=${data.boyLat}&boy_lon=${data.boyLong}&boy_tz=${data.boyTz}&girl_dob=${data.girlDob}&girl_tob=${data.girlTob}&girl_lat=${data.girlLat}&girl_lon=${data.girlLong}&girl_tz=${data.girlTz}&lang=$language');
+
+      if (response.statusCode == 200) {
+       
+        asthakootModel = MatchingAshtakootModel.fromJson(response.data);
+        if (asthakootModel.status == Constants.vedicSuccess) {
+          isAsthakootSuccess(true);
+        } else {
+          isAsthakootSuccess(false);
+        }
+      } else {
+        debugPrint('[MatchingController] getAsthakoot->OnApiError');
+      }
+    } catch (e) {
+      isAsthakootSuccess(false);
+      debugPrint(
+          '[MatchingController] getAsthakoot->OnException:${e.toString()}');
+    } finally {
+      isAsthakootLoading(false);
+    }
+  }
+
+  //Dashakoot
+  Future<void> getDashakoot(KundliMatchData data) async {
+    isDashakootLoading(true);
+    try {
+      final response = await _dio.get(
+          '${Constants.getMatchingDashakoot}boy_dob=${data.boyDob}&boy_tob=${data.boyTob}&boy_tz=${data.boyTz}&boy_lat=${data.boyLat}&boy_lon=${data.boyLong}&girl_dob=${data.girlDob}&girl_tob=${data.girlTob}&girl_tz=${data.girlTz}&girl_lat=${data.girlLat}&girl_lon=${data.girlLong}&lang=$language');
+      if (response.statusCode == 200) {
+        
+        dashakootModel = MatchingDashakootModel.fromJson(response.data);
+        if (dashakootModel.status == Constants.vedicSuccess) {
+          isDashakootSuccess(true);
+        } else {
+          isDashakootSuccess(false);
+        }
+      } else {
+        debugPrint('[MatchingController] getDashakoot->OnApiError');
+      }
+    } catch (e) {
+      isDashakootSuccess(false);
+      debugPrint(
+          '[MatchingController] getDashakoot->OnException:${e.toString()}');
+    } finally {
+      isDashakootLoading(false);
+    }
+  }
+
+  //Aggregate
+  Future<void> getAggregate(KundliMatchData data) async {
+    isAggregateLoading(true);
+    try {
+      final response = await _dio.get(
+          '${Constants.getMatchingAggregate}boy_dob=${data.boyDob}&boy_tob=${data.boyTob}&boy_tz=${data.boyTz}&boy_lat=${data.boyLat}&boy_lon=${data.boyLong}&girl_dob=${data.girlDob}&girl_tob=${data.girlTob}&girl_tz=${data.girlTz}&girl_lat=${data.girlLat}&girl_lon=${data.girlLong}&lang=$language');
+      if (response.statusCode == 200) {
+      
+        aggregateModel = MatchingAggregateModel.fromJson(response.data);
+        if (aggregateModel.status == Constants.vedicSuccess) {
+          isAggregateSuccess(true);
+        } else {
+          isAggregateSuccess(false);
+        }
+      } else {
+        debugPrint('[MatchingController] getAggregate->OnApiError');
+      }
+    } catch (e) {
+      isAggregateSuccess(false);
+      debugPrint(
+          '[MatchingController] getAggregate->OnException:${e.toString()}');
+    } finally {
+      isAggregateLoading(false);
+    }
+  }
+
+  //Nakshatra
+  Future<void> getNakshatra(int girlSelectedIndex, int boySelectedIndex) async {
+    isNakshatraLoading(true);
+    try {
+      final response = await _dio.get(
+          '${Constants.getMatchingNakshatra}boy_nakshatra=$boySelectedIndex&girl_nakshatra=$girlSelectedIndex&lang=$language');
+
+      if (response.statusCode == 200) {
+       
+        nakshatraModel = MatchingNakshatraModel.fromJson(response.data);
+        if (nakshatraModel.status == Constants.vedicSuccess) {
+          isNakshatraSuccess(true);
+          showButton.value = true;
+        } else {
+          isNakshatraSuccess(false);
+        }
+      } else {
+        debugPrint('[MatchingController] getNakshatra->OnApiError');
+      }
+    } catch (e) {
+      isNakshatraSuccess(false);
+      debugPrint(
+          '[MatchingController] getNakshatra->OnException:${e.toString()}');
+    } finally {
+      isNakshatraLoading(false);
+    }
+  }
+}

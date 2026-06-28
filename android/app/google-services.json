@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "622895322175",
+    "project_id": "sjdvs-279be",
+    "storage_bucket": "sjdvs-279be.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:622895322175:android:d18922e9f813935281548a",
+        "android_client_info": {
+          "package_name": "astrosane.com"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB6x-0zL6A3nzBTPJkRflV7jiaXoLa6q3g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:622895322175:android:a1da63177cf9f79d81548a",
+        "android_client_info": {
+          "package_name": "com.sjdvs"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB6x-0zL6A3nzBTPJkRflV7jiaXoLa6q3g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

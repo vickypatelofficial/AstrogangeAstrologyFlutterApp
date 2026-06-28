@@ -1,0 +1,40 @@
+// Root project build.gradle
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+buildscript {
+    repositories {
+        google()
+        mavenCentral() // Ensure Maven Central is added here
+    }
+    dependencies {
+        // Classpath for Android Gradle Plugin version 7.4.2
+        classpath("com.android.tools.build:gradle:7.4.2")
+
+        // Kotlin plugin if you're using Kotlin (ensure the correct version)
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:1.7.10" // Adjust the Kotlin version as necessary
+    }
+}
+
+// Set the root build directory for the entire project
+rootProject.buildDir = '../build'
+
+// Subprojects configuration
+subprojects {
+    project.buildDir = "${rootProject.buildDir}/${project.name}"  // This defines the build directory for each subproject
+}
+
+// Ensure app module is evaluated before others
+subprojects {
+    project.evaluationDependsOn(':app')
+}
+
+// Register a clean task to delete the build directory
+tasks.register("clean", Delete) {
+    delete rootProject.buildDir
+}

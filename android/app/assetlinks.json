@@ -1,0 +1,11 @@
+[{
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "astrosane.com",
+      "sha256_cert_fingerprints": [
+        "2F:2D:FC:1B:02:74:72:A0:55:A0:40:21:95:1F:C7:C9:57:52:46:92:0B:7D:98:A4:6C:CC:98:88:4E:43:50:A1"
+      ]
+    }
+  }]
+  
